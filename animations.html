@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,18 +40,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7100700a5d4657facf49b32369185e6d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-90b0ccabdf50233fb893b00cd6e33405.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-7100700a5d4657facf49b32369185e6d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1895d770650154722f7722018adbf507.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-32280d01ff3a7ff5cbe701a37ed6ca11.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-1895d770650154722f7722018adbf507.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -101,12 +102,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -142,7 +137,7 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -165,6 +160,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -194,13 +190,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -294,6 +296,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -308,7 +311,7 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
@@ -319,8 +322,7 @@ window.Quarto = {
     <span class="navbar-title">StatOmique</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Recherche"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -348,8 +350,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre" aria-label="Basculer le mode sombre"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -359,9 +362,9 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Catégories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Toutes <span class="quarto-category-count">(15)</span></div><div class="category" data-category="Y29uZmVyZW5jZQ==">conference <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c3ltcG9zaXVt">symposium <span class="quarto-category-count">(2)</span></div><div class="category" data-category="d2ViaW5haXJl">webinaire <span class="quarto-category-count">(1)</span></div><div class="category" data-category="d2ViaW5hcg==">webinar <span class="quarto-category-count">(2)</span></div><div class="category" data-category="d29ya3Nob3A=">workshop <span class="quarto-category-count">(9)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Catégories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Toutes <span class="quarto-category-count">(15)</span></div><div class="category" data-category="Y29uZmVyZW5jZQ==">conference <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(3)</span></div><div class="category" data-category="c3ltcG9zaXVt">symposium <span class="quarto-category-count">(2)</span></div><div class="category" data-category="d2ViaW5hcg==">webinar <span class="quarto-category-count">(3)</span></div><div class="category" data-category="d29ya3Nob3A=">workshop <span class="quarto-category-count">(9)</span></div></div></div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -389,22 +392,24 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="d2ViaW5haXJl" data-listing-date-sort="1796083200000" data-listing-file-modified-sort="1791819925198" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="64">
-<a href="./posts/2026-10-12-webinaireVLegoff/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="0" data-categories="UiUyQ3dlYmluYXI=" data-listing-date-sort="1796083200000" data-listing-file-modified-sort="1794819387503" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="265">
+<a href="./posts/2026-10-12-webinaireVLegoff/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
-<img loading="lazy" src="./media/StatOmique_reseau_logo.jpg" class="thumbnail-image card-img" style="height: 150px;">
+<img loading="lazy" src="./posts/2026-10-12-webinaireVLegoff/webinaireVLegoff.png" class="thumbnail-image card-img" style="height: 150px;">
 </p>
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
-Webinaire V. Legoff
+Cancer multi-omics joint dimension reduction leads to reliable and interpretable survival predictions
 </h5>
 <div class="listing-categories">
 
-<div class="listing-category" onclick="window.quartoListingCategory('d2ViaW5haXJl'); return false;">webinaire</div>
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('d2ViaW5hcg=='); return false;">webinar</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 La prochaine animation StatOmique aura lieu sous forme de webinaire le <strong>mardi 1 décembre de 15h à 16h</strong>
 </div>
 <div class="card-attribution card-text-small justify">
@@ -418,8 +423,8 @@ La prochaine animation StatOmique aura lieu sous forme de webinaire le <strong>m
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="d29ya3Nob3A=" data-listing-date-sort="1792022400000" data-listing-file-modified-sort="1791819925198" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="308">
-<a href="./posts/2026-02-14-vingtansgdrBiMMM/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="1" data-categories="d29ya3Nob3A=" data-listing-date-sort="1792022400000" data-listing-file-modified-sort="1794819387502" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="308">
+<a href="./posts/2026-02-14-vingtansgdrBiMMM/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./posts/2026-02-14-vingtansgdrBiMMM/20ansgdrBiMMM.jpeg" class="thumbnail-image card-img" style="height: 150px;">
@@ -433,7 +438,7 @@ La prochaine animation StatOmique aura lieu sous forme de webinaire le <strong>m
 <div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 <strong>2026</strong> marque les 20 ans du GDR BIMMM (BioInformatique Moléculaire : Modélisation et Méthodologie), créé sous le nom BIM…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -447,8 +452,8 @@ La prochaine animation StatOmique aura lieu sous forme de webinaire le <strong>m
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="d29ya3Nob3A=" data-listing-date-sort="1769558400000" data-listing-file-modified-sort="1791819925177" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1143">
-<a href="./posts/2025-09-30-journeeSMPGD/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="2" data-categories="d29ya3Nob3A=" data-listing-date-sort="1769558400000" data-listing-file-modified-sort="1794819387484" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1143">
+<a href="./posts/2025-09-30-journeeSMPGD/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./media/Grenoble2.jpg" class="thumbnail-image card-img" style="height: 150px;">
@@ -462,7 +467,7 @@ Journée satellite SMPGD
 <div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 StatOmique organise une journée satellite de la conférence SMPGD (Statistical Methods for Post Genomic Data) à…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -476,8 +481,8 @@ StatOmique organise une journée satellite de la conférence SMPGD (Statistical 
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="d29ya3Nob3A=" data-listing-date-sort="1764028800000" data-listing-file-modified-sort="1791819925177" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1251">
-<a href="./posts/2025-07-1-journeesgdrBIM/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="3" data-categories="d29ya3Nob3A=" data-listing-date-sort="1764028800000" data-listing-file-modified-sort="1794819387484" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1251">
+<a href="./posts/2025-07-1-journeesgdrBIM/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./media/Journees_du_GDR_BIMMM_2025_Bioinformatique_Moleculaire_Modelisation_et_Methodes_anglais.png" class="thumbnail-image card-img" style="height: 150px;">
@@ -491,7 +496,7 @@ Journées du GDR BIMMM
 <div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 Le GDR BIMMM (BioInformatique Moléculaire : Modélisation et Méthodologie) organise des journées du 24 au 28 novembre…<strong></strong><strong></strong>
 </div>
 <div class="card-attribution card-text-small justify">
@@ -505,37 +510,8 @@ Le GDR BIMMM (BioInformatique Moléculaire : Modélisation et Méthodologie) org
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="4" data-categories="d29ya3Nob3A=" data-listing-date-sort="1741651200000" data-listing-file-modified-sort="1791819925177" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2371">
-<a href="./posts/2025-02-25-pyPLN-integration/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./media/StatOmique_reseau_logo.jpg" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Analyse de données de comptage multivariées et intégration de données omiques
-</h5>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
-
-</div>
-<div class="card-text listing-description delink">
-<strong>9h30-10h00</strong> Accueil - café
-</div>
-<div class="card-attribution card-text-small justify">
-<div class="listing-author">
-
-</div>
-<div class="listing-date">
-11 mars 2025
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="5" data-categories="UiUyQ1B5dGhvbiUyQ3dvcmtzaG9w" data-listing-date-sort="1741651200000" data-listing-file-modified-sort="1791819925177" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="371">
-<a href="./posts/2024-11-24-webinar/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="4" data-categories="UiUyQ1B5dGhvbiUyQ3dvcmtzaG9w" data-listing-date-sort="1741651200000" data-listing-file-modified-sort="1794819387484" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="371">
+<a href="./posts/2024-11-24-webinar/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./media/StatOmique_reseau_logo.jpg" class="thumbnail-image card-img" style="height: 150px;">
@@ -553,7 +529,7 @@ MANOCCA et SCIMO
 <div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 Le jeudi 28 novembre 2024, nous avons écouté deux présentations invitées
 </div>
 <div class="card-attribution card-text-small justify">
@@ -567,8 +543,37 @@ Le jeudi 28 novembre 2024, nous avons écouté deux présentations invitées
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-categories="c3ltcG9zaXVtJTJDY29uZmVyZW5jZQ==" data-listing-date-sort="1712275200000" data-listing-file-modified-sort="1791819925177" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1074">
-<a href="./posts/2024-04-03-jobim-(meta)genomics-ML/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="5" data-categories="d29ya3Nob3A=" data-listing-date-sort="1741651200000" data-listing-file-modified-sort="1794819387484" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2371">
+<a href="./posts/2025-02-25-pyPLN-integration/index.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./media/StatOmique_reseau_logo.jpg" class="thumbnail-image card-img" style="height: 150px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Analyse de données de comptage multivariées et intégration de données omiques
+</h5>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
+
+</div>
+<div class="card-text listing-description">
+<strong>9h30-10h00</strong> Accueil - café
+</div>
+<div class="card-attribution card-text-small justify">
+<div class="listing-author">
+
+</div>
+<div class="listing-date">
+11 mars 2025
+</div>
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="6" data-categories="c3ltcG9zaXVtJTJDY29uZmVyZW5jZQ==" data-listing-date-sort="1712275200000" data-listing-file-modified-sort="1794819387484" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1074">
+<a href="./posts/2024-04-03-jobim-(meta)genomics-ML/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./media/2024-jobim-deconvolution/bandeauJOBIM2024.png" class="thumbnail-image card-img" style="height: 150px;">
@@ -584,7 +589,7 @@ Machine Learning and Statistics in Genomics and Metagenomics
 <div class="listing-category" onclick="window.quartoListingCategory('Y29uZmVyZW5jZQ=='); return false;">conference</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
  Ce mini-symposium se tiendra dans le cadre de la conférence JOBIM 2024. Il est co-organisé avec le GT LEGO, et…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -598,8 +603,8 @@ Machine Learning and Statistics in Genomics and Metagenomics
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="7" data-categories="c3ltcG9zaXVtJTJDY29uZmVyZW5jZQ==" data-listing-date-sort="1712188800000" data-listing-file-modified-sort="1791819925177" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1563">
-<a href="./posts/2024-04-03-jobim-deconvolution/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="7" data-categories="c3ltcG9zaXVtJTJDY29uZmVyZW5jZQ==" data-listing-date-sort="1712188800000" data-listing-file-modified-sort="1794819387484" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1563">
+<a href="./posts/2024-04-03-jobim-deconvolution/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./media/2024-jobim-deconvolution/quanti-feat.jpg" class="thumbnail-image card-img" style="height: 150px;">
@@ -615,7 +620,7 @@ New horizons in Deconvolving Bulk Transcriptomic Samples
 <div class="listing-category" onclick="window.quartoListingCategory('Y29uZmVyZW5jZQ=='); return false;">conference</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
  Ce mini-symposium se tiendra dans le cadre de la conférence JOBIM 2024. Il est soutenu par le GDR BIMMM, l’institut…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -629,8 +634,8 @@ New horizons in Deconvolving Bulk Transcriptomic Samples
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="8" data-categories="d29ya3Nob3A=" data-listing-date-sort="1700524800000" data-listing-file-modified-sort="1791819925177" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="923">
-<a href="./posts/2023-07-19-journeegdrBIM/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="8" data-categories="d29ya3Nob3A=" data-listing-date-sort="1700524800000" data-listing-file-modified-sort="1794819387484" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="923">
+<a href="./posts/2023-07-19-journeegdrBIM/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./media/LOGO-GDR_BIM_Vecto.png" class="thumbnail-image card-img" style="height: 150px;">
@@ -644,7 +649,7 @@ Journées du GDR BIM
 <div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 Le GDR BioInformatique Moléculaire organise des journées du <strong>20 au 24 novembre 2023</strong> à <strong>Lille</strong>, comprenant une journée…<strong></strong>
 </div>
 <div class="card-attribution card-text-small justify">
@@ -658,8 +663,8 @@ Le GDR BioInformatique Moléculaire organise des journées du <strong>20 au 24 n
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="9" data-categories="d29ya3Nob3A=" data-listing-date-sort="1680134400000" data-listing-file-modified-sort="1791819925177" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="212">
-<a href="./posts/2023-02-17-anafactorielles/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="9" data-categories="d29ya3Nob3A=" data-listing-date-sort="1680134400000" data-listing-file-modified-sort="1794819387484" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="212">
+<a href="./posts/2023-02-17-anafactorielles/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./posts/2023-02-17-anafactorielles/image.jpg" class="thumbnail-image card-img" style="height: 150px;">
@@ -673,7 +678,7 @@ Analyses factorielles
 <div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 Cette journée était consacrée aux analyses factorielles et à leur efficacité computationnelle au regard des enjeux…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -687,8 +692,8 @@ Cette journée était consacrée aux analyses factorielles et à leur efficacit�
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="10" data-categories="d29ya3Nob3A=" data-listing-date-sort="1666656000000" data-listing-file-modified-sort="1791819925176" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="941">
-<a href="./posts/2022-10-25-newrnaseq/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="10" data-categories="d29ya3Nob3A=" data-listing-date-sort="1666656000000" data-listing-file-modified-sort="1794819387483" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="941">
+<a href="./posts/2022-10-25-newrnaseq/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./media/StatOmique_reseau_logo.jpg" class="thumbnail-image card-img" style="height: 150px;">
@@ -702,7 +707,7 @@ Analyse différentielle d’expression de gènes
 <div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 Au programme, quelques nouveautés autour de l’analyse de données RNASeq : inter-espèces, détection d’éléments…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -716,8 +721,8 @@ Au programme, quelques nouveautés autour de l’analyse de données RNASeq : in
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="11" data-categories="d29ya3Nob3A=" data-listing-date-sort="1637020800000" data-listing-file-modified-sort="1791819925176" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="665">
-<a href="./posts/2021-11-16-deconvolution/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="11" data-categories="d29ya3Nob3A=" data-listing-date-sort="1637020800000" data-listing-file-modified-sort="1794819387483" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="665">
+<a href="./posts/2021-11-16-deconvolution/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./media/StatOmique_reseau_logo.jpg" class="thumbnail-image card-img" style="height: 150px;">
@@ -731,7 +736,7 @@ Sélection de variables et méthodes de déconvolution
 <div class="listing-category" onclick="window.quartoListingCategory('d29ya3Nob3A='); return false;">workshop</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 Un peu de biblio et quelques outils autour de la sélection de variables pour les données en grande dimension et les…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -745,8 +750,8 @@ Un peu de biblio et quelques outils autour de la sélection de variables pour le
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="12" data-categories="UiUyQ3dlYmluYXI=" data-listing-date-sort="1617761594000" data-listing-file-modified-sort="1791819925176" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="204">
-<a href="./posts/2021-04-06-jmariette/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="12" data-categories="UiUyQ3dlYmluYXI=" data-listing-date-sort="1617761594000" data-listing-file-modified-sort="1794819387483" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="204">
+<a href="./posts/2021-04-06-jmariette/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./posts/2021-04-06-jmariette/image.jpg" class="thumbnail-image card-img" style="height: 150px;">
@@ -762,7 +767,7 @@ Kernel methods in systems biology
 <div class="listing-category" onclick="window.quartoListingCategory('d2ViaW5hcg=='); return false;">webinar</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 Jérôme Mariette : <strong>Kernel methods in systems biology</strong> Plateforme Genotoul Bioinfo, Unité de Mathématique et Informatique…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -776,8 +781,8 @@ Jérôme Mariette : <strong>Kernel methods in systems biology</strong> Plateform
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="13" data-categories="d2ViaW5hcg==" data-listing-date-sort="1605847797000" data-listing-file-modified-sort="1791819925176" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="295">
-<a href="./posts/2020-11-19-rnaseq/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="13" data-categories="d2ViaW5hcg==" data-listing-date-sort="1605847797000" data-listing-file-modified-sort="1794819387483" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="295">
+<a href="./posts/2020-11-19-rnaseq/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./media/StatOmique_reseau_logo.jpg" class="thumbnail-image card-img" style="height: 150px;">
@@ -791,7 +796,7 @@ Analyse de données transcriptomiques
 <div class="listing-category" onclick="window.quartoListingCategory('d2ViaW5hcg=='); return false;">webinar</div>
 
 </div>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 C. Le Priol et M.-L. Martin-Magniette nous ont présenté respectivement des méthodes d’identification de différence de…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -805,8 +810,8 @@ C. Le Priol et M.-L. Martin-Magniette nous ont présenté respectivement des mé
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="14" data-listing-date-sort="1572980953000" data-listing-file-modified-sort="1791819925176" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="240">
-<a href="./posts/2019-11-05-10-ans/index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="14" data-listing-date-sort="1572980953000" data-listing-file-modified-sort="1794819387483" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="240">
+<a href="./posts/2019-11-05-10-ans/index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./posts/2019-11-05-10-ans/10ans.jpg" class="thumbnail-image card-img" style="height: 150px;">
@@ -815,7 +820,7 @@ C. Le Priol et M.-L. Martin-Magniette nous ont présenté respectivement des mé
 <h5 class="no-anchor card-title listing-title">
 StatOmique fête ses 10 ans
 </h5>
-<div class="card-text listing-description delink">
+<div class="card-text listing-description">
 Le 5 novembre 2019, précédant la journée du Gdr BioInformatique Moléculaire, s’est tenue une journée d’animation pour…
 </div>
 <div class="card-attribution card-text-small justify">
@@ -836,15 +841,50 @@ Le 5 novembre 2019, précédant la journée du Gdr BioInformatique Moléculaire,
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Basculer le mode sombre");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Basculer le mode sombre");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -923,7 +963,8 @@ Le 5 novembre 2019, précédant la journée du Gdr BioInformatique Moléculaire,
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -932,8 +973,69 @@ Le 5 novembre 2019, précédant la journée du Gdr BioInformatique Moléculaire,
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -947,6 +1049,7 @@ Le 5 novembre 2019, précédant la journée du Gdr BioInformatique Moléculaire,
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1109,44 +1212,54 @@ Le 5 novembre 2019, précédant la journée du Gdr BioInformatique Moléculaire,
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1244,6 +1357,9 @@ Le 5 novembre 2019, précédant la journée du Gdr BioInformatique Moléculaire,
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
   </script>
 </div> <!-- /content -->
 
