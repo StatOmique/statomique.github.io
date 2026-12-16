@@ -3,7 +3,8 @@ title: StatOmique à Lyon
 date: '2026-12-01'
 slug: statomiqueLyon
 categories: [workshop]
-tags:  [transcriptomique, mutli-omiques, données manquantes]
+tags:  [transcriptomique, multi-omiques]
+image: "../../media/StatOmique_reseau_logo.jpg"
 ---
 
 La prochaine animation StatOmique se déroulera à Lyon les **18 et 19 mars 2027**, co-organisée avec le [centre de Recherche en cancérologie de Lyon ](https://www.crcl.fr/).
