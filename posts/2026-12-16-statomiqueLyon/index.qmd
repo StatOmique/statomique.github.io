@@ -1,0 +1,28 @@
+---
+title: StatOmique à Lyon
+date: '2026-12-01'
+slug: statomiqueLyon
+categories: [workshop]
+tags:  [transcriptomique, mutli-omiques, données manquantes]
+---
+
+La prochaine animation StatOmique se déroulera à Lyon les **18 et 19 mars 2027**, co-organisée avec le [centre de Recherche en cancérologie de Lyon ](https://www.crcl.fr/).
+
+## Sessions thématiques
+
+- **Inférence de réseaux et dynamiques cellulaires - régulation transcriptionnelle et traductionnelle :** méthodes pour reconstruire les réseaux de régulation des gènes et suivre la dynamique des cellules à partir de données de transcriptomique cellule unique, jusqu'à la régulation de la traduction (polysomes)
+
+- **Déconvolution et statistique spatiale - De la cellule au tissu :** déconvolution pour estimer les différentes populations de cellules dans un tissu, alignement de lames et analyse de l'organisation spatiale des cellules.
+
+- **Génétique statistique et prédiction clinique  - de l'omique au patient :** intégration de données de natures différentes, comme la génomique (GWAS), la métabolomique ou l'imagerie histologique, pour mieux comprendre les cancers et construire des outils de prédiction utiles en clinique.
+
+### Appel à contributions
+
+Un site scienceconf sera prochainement ouvert pour déposer votre proposition de communication et posters, et pour vous inscrire !
+
+### Comité de programme et d'organisation
+
+Julie Aubert, Anthony Ferrari, Christelle Hennequet-Antier, Hermes Paraqindes, Emilie Thomas, Laurie Tonon 
+
+#### Soutien 
+Nous remercions le GDR BIMMM (BioInformatique Moléculaire : Modélisation et Méthodologie) et le [centre de Recherche en cancérologie de Lyon ](https://www.crcl.fr/) qui nous soutiennent pour cet événement.
